@@ -21,7 +21,7 @@ You can also scan the entire file with a simple regex but this is considered as 
 # Example Plugin
 
 ```
-#!/usr/bin/Example
+#!/usr/bin/python
 import sys
 import os
 import re
