@@ -4,8 +4,10 @@
 Creating a plugin in QARK is easy if you follow the steps explained below. Yapsy plugin system is used to manage plugins.
 
 Each plugin has two components
-	1. Python file;"example.py" file - containing the code for plugin
-	2. Text file with same name as plugin followed by .yapsy-plugin extension; "example.yapsy-plugin"
+
+
+1. Python file;"example.py" file - containing the code for plugin
+2. Text file with same name as plugin followed by .yapsy-plugin extension; "example.yapsy-plugin"
 
 You can enable or disable any plugin. To disable the plugin, the text file extension must be followed by - ".disabled". Example syntax -> "example.yapsy-plugin.disabled"
 
