@@ -34,21 +34,22 @@ import lib.plyj.parser as plyj
 import lib.plyj.model as m
 
 class example(IPlugin):
-	# If you are searching for example function -> EXAMPLE_REGEX = r'example'
+    # If you are searching for example function -> EXAMPLE_REGEX = r'example'
     <REGEX_NAME> = r'<name of the string you need to search enclosed in quotes>'
 
     def __init__(self):
-    	# self.name will reflect the name to be displayed on the progressbar. This can be like "Hardcoded API keys plugin"
+    	# self.name will reflect the name to be displayed on the progressbar. 
+        # This can be something like "Hardcoded API keys plugin"
+        
         self.name = 'EXAMPLE PLUGIN'
 
     #recursive function to check for the function name by traversing down the AST constructed by parser PLYJ
 
     def recursive_function_call(self, t, filename, res):
-
         if type(t) is m.MethodDeclaration:
-        	# Replace this <REGEX_NAME> with EXAMPLE_REGEX declared above.
+            # Replace this <REGEX_NAME> with EXAMPLE_REGEX declared above.
             if str(t.name) == self.<REGEX_NAME>:
-            	# "PluginUtil.reportInfo" can be replaced by "PluginUtil.reportWarning" or "PluginUtil.reportVulnerability" 
+                # "PluginUtil.reportInfo" can be replaced by "PluginUtil.reportWarning" or "PluginUtil.reportVulnerability" 
             	# Depends on the type of warning/info/vulnerability you want to display
                 PluginUtil.reportInfo(fileName, self.DISPLAY_ON_TERMINAL(fileName), res)
         elif type(t) is list:
@@ -82,12 +83,13 @@ class example(IPlugin):
             except Exception:
                 continue
             try:
+                # Type declaration will extract the classes, methods, constructors used in the code
+                # Use "tree.import_declarations:" to extract all the packages imported in the code
                 for type_decl in tree.type_declarations:
                     if type(type_decl) is m.ClassDeclaration:
                         for t in type_decl.body:
                             try:
                                 self.recursive_function_call(t, f, res)
-
                             except Exception as e:
                                 common.logger.error("Unable to run test plugin " + str(e))
             except Exception:
