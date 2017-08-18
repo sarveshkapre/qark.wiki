@@ -21,6 +21,7 @@ You can also scan the entire file with a simple regex but this is considered as 
 # Example Plugin
 
 ```
+#!/usr/bin/Example
 import sys
 import os
 import re
@@ -32,22 +33,21 @@ from lib.pubsub import pub
 import lib.plyj.parser as plyj
 import lib.plyj.model as m
 
-#Replace the <**class name**> below with any self explainatory name you wish for your plugin.
-class <**class name**>(IPlugin):
+class example(IPlugin):
 	# If you are searching for example function -> EXAMPLE_REGEX = r'example'
-    <REGEX_NAME> = r'<**name of the string you need to search enclosed in quotes**>'
+    <REGEX_NAME> = r'<name of the string you need to search enclosed in quotes>'
 
     def __init__(self):
     	# self.name will reflect the name to be displayed on the progressbar. This can be like "Hardcoded API keys plugin"
-        self.name = '<name to be displayed on the progressbar>'
+        self.name = 'EXAMPLE PLUGIN'
 
     #recursive function to check for the function name by traversing down the AST constructed by parser PLYJ
 
     def recursive_function_call(self, t, filename, res):
 
         if type(t) is m.MethodDeclaration:
-        	# Replace this <**REGEX_NAME**> with EXAMPLE_REGEX declared above.
-            if str(t.name) == self.<**REGEX_NAME**>:
+        	# Replace this <REGEX_NAME> with EXAMPLE_REGEX declared above.
+            if str(t.name) == self.<REGEX_NAME>:
             	# "PluginUtil.reportInfo" can be replaced by "PluginUtil.reportWarning" or "PluginUtil.reportVulnerability" 
             	# Depends on the type of warning/info/vulnerability you want to display
                 PluginUtil.reportInfo(fileName, self.DISPLAY_ON_TERMINAL(fileName), res)
@@ -101,7 +101,7 @@ class <**class name**>(IPlugin):
                % fileName
 
     def getName(self):
-        return "Insecure functions"
+        return "EXAMPLE PLUGIN"
 
     def getCategory(self):
         # Currently unused, but will be used later for clubbing issues from a specific plugin (when multiple plugins run at the same time)
@@ -130,9 +130,9 @@ This is the simplest part. You can add as many unit test cases as you want. This
 
 ```
 from plugins import PluginUtil
-from plugins.<Name of the python file without .py extension> import <Class Name in the python file>
+from plugins.Example import example
 
-plugin = <Class Name in the python file>()
+plugin = example()
 
 def test_regex():
 	text = <write any string you want to test>
